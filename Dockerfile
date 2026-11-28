@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-ARG NODE_BASE=node:24-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4
+ARG NODE_BASE=node:22-trixie-slim@sha256:f0960f8dc047f358e3fb428f36ccba21732194fa5f0cac849f401e63e62fb9e6
 ARG DEBIAN_BASE=debian:13.8-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 ARG EXCALIDRAW_VERSION=0.18.1
 
@@ -16,7 +16,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && git clone --depth 1 --branch "v${EXCALIDRAW_VERSION}" https://github.com/excalidraw/excalidraw.git . \
     && yarn --frozen-lockfile --ignore-engines --network-timeout 600000 \
-    && NODE_ENV=production yarn build:app:docker
+    && NODE_ENV=production yarn --ignore-engines build:app:docker
 
 # ---- Stage 2: hardened, non-root Debian 13 + NGINX static runtime (zero Node.js) ----
 FROM ${DEBIAN_BASE} AS runtime
