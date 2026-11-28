@@ -119,8 +119,8 @@ jobs:
           fi
           [ -n "$VER" ] || VER="${UPSTREAM_VERSION_DEFAULT}"
 
-          NODE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/node/tags/24-trixie-slim" | jq -r '.digest // empty')"
-          NODE_BASE="node:24-trixie-slim"
+          NODE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/node/tags/22-trixie-slim" | jq -r '.digest // empty')"
+          NODE_BASE="node:22-trixie-slim"
           [ -n "$NODE_DIGEST" ] && NODE_BASE="${NODE_BASE}@${NODE_DIGEST}"
 
           BASE_DIGEST="$(curl -fsSL "https://hub.docker.com/v2/repositories/library/debian/tags/trixie-slim" | jq -r '.digest // empty')"
