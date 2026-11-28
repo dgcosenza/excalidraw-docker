@@ -49,8 +49,8 @@ A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative w
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 61.9 MB, arm64: 173.0 MB` |
 | Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/excalidraw@sha256:f49d5e521727879c1a10cdcee3da3b426ef2ed070e1b1f2e0153929c9601196e` |
-| GHCR mirror | `ghcr.io/dgcosenza/excalidraw@sha256:f49d5e521727879c1a10cdcee3da3b426ef2ed070e1b1f2e0153929c9601196e` |
+| Published multi-arch digest | `dgcosenza/excalidraw@sha256:eb75749e3e7f7dcea0f32463ee16a8f9b2d308f90f81eb32580c9685d4b1c38e` |
+| GHCR mirror | `ghcr.io/dgcosenza/excalidraw@sha256:eb75749e3e7f7dcea0f32463ee16a8f9b2d308f90f81eb32580c9685d4b1c38e` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
