@@ -48,9 +48,9 @@ A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative w
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 61.9 MB, arm64: 173.0 MB` |
-| Last verified build (UTC) | `2026-11-29` |
-| Published multi-arch digest | `dgcosenza/excalidraw@sha256:126efda55b862776ca8fd5861af96759f034775579d60fe580173709bb1f052c` |
-| GHCR mirror | `ghcr.io/dgcosenza/excalidraw@sha256:126efda55b862776ca8fd5861af96759f034775579d60fe580173709bb1f052c` |
+| Last verified build (UTC) | `2026-11-30` |
+| Published multi-arch digest | `dgcosenza/excalidraw@sha256:606eb019da1769697a72db5226d9d1b8848928b64ac6a8116019d32c0646e950` |
+| GHCR mirror | `ghcr.io/dgcosenza/excalidraw@sha256:606eb019da1769697a72db5226d9d1b8848928b64ac6a8116019d32c0646e950` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
