@@ -23,7 +23,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/dgcosenza/excalidraw-docker?logo=github)](https://github.com/dgcosenza/excalidraw-docker/commits/main)
 [![Docker Pulls](https://img.shields.io/docker/pulls/dgcosenza/excalidraw?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/excalidraw)
 [![Docker Image Size](https://img.shields.io/docker/image-size/dgcosenza/excalidraw/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/dgcosenza/excalidraw)
-[![Registries: Docker Hub + GHCR](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/excalidraw-docker/pkgs/container/excalidraw)
+[![Registries: Docker Hub + GHCR + GitLab](https://img.shields.io/badge/registries-Docker%20Hub%20%2B%20GHCR%20%2B%20GitLab-2496ED?logo=docker&logoColor=white)](https://github.com/dgcosenza/excalidraw-docker/pkgs/container/excalidraw)
 [![Packaging License: MIT](https://img.shields.io/badge/packaging-MIT-blue?logo=opensourceinitiative&logoColor=white)](https://github.com/dgcosenza/excalidraw-docker/blob/main/LICENSE)
 [![Upstream License](https://img.shields.io/badge/upstream-MIT-green?logo=opensourceinitiative&logoColor=white)](https://github.com/excalidraw/excalidraw/blob/master/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/excalidraw-docker?logo=github)](https://github.com/dgcosenza/excalidraw-docker/issues)
@@ -33,6 +33,7 @@ A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative w
 
 - **Docker Hub:** [`dgcosenza/excalidraw`](https://hub.docker.com/r/dgcosenza/excalidraw)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/excalidraw`](https://github.com/dgcosenza/excalidraw-docker/pkgs/container/excalidraw) (identical signed multi-arch digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/excalidraw`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
 - **Source Repository:** [`dgcosenza/excalidraw-docker`](https://github.com/dgcosenza/excalidraw-docker)
 
 ## Overview
@@ -51,6 +52,7 @@ A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative w
 | Last verified build (UTC) | `2026-11-30` |
 | Published multi-arch digest | `dgcosenza/excalidraw@sha256:606eb019da1769697a72db5226d9d1b8848928b64ac6a8116019d32c0646e950` |
 | GHCR mirror | `ghcr.io/dgcosenza/excalidraw@sha256:606eb019da1769697a72db5226d9d1b8848928b64ac6a8116019d32c0646e950` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/excalidraw@sha256:606eb019da1769697a72db5226d9d1b8848928b64ac6a8116019d32c0646e950` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (15 upstream-unfixed) |
 <!-- versions:end -->
