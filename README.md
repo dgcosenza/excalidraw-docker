@@ -33,7 +33,7 @@ A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative w
 
 - **Docker Hub:** [`dgcosenza/excalidraw`](https://hub.docker.com/r/dgcosenza/excalidraw)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/excalidraw`](https://github.com/dgcosenza/excalidraw-docker/pkgs/container/excalidraw) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/excalidraw`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/excalidraw`](https://gitlab.com/dgcosenza/containers/container_registry/13089847) (identical signed digest)
 - **Source Repository:** [`dgcosenza/excalidraw-docker`](https://github.com/dgcosenza/excalidraw-docker)
 
 ## Overview
@@ -58,6 +58,8 @@ A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative w
 <!-- versions:end -->
 
 ## Supported Tags
+
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/excalidraw`), **GHCR** (`ghcr.io/dgcosenza/excalidraw`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/excalidraw`).
 
 | Tag | Policy | Description |
 | --- | --- | --- |
@@ -124,6 +126,8 @@ cosign verify \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   ghcr.io/dgcosenza/excalidraw:latest
 
+# Identical signed digests are also verifiable on Docker Hub (dgcosenza/excalidraw:latest) and GitLab (registry.gitlab.com/dgcosenza/containers/excalidraw:latest)
+
 gh attestation verify oci://ghcr.io/dgcosenza/excalidraw:latest --owner dgcosenza
 ```
 
@@ -143,7 +147,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/excalidraw:local 
 
 ## Update Policy
 
-[`.github/workflows/daily.yml`](https://github.com/dgcosenza/excalidraw-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:33 UTC** with `--no-cache`: resolves latest `excalidraw/excalidraw` release and `debian:13.8-slim` digest; rebuilds the SPA and runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub and GHCR (plus optional secondary OCI mirrors); syncs docs & Hub overview; and manages a single `ci-failure` issue.
+[`.github/workflows/daily.yml`](https://github.com/dgcosenza/excalidraw-docker/blob/main/.github/workflows/daily.yml) runs daily at **05:33 UTC** with `--no-cache`: resolves latest `excalidraw/excalidraw` release and `debian:13.8-slim` digest; rebuilds the SPA and runs smoke + Dive + Trivy + Grype gates on `amd64` and `arm64`; publishes identical Cosign-signed SLSA L3 digests to Docker Hub, GHCR, and GitLab Container Registry; syncs docs & Hub overview; and manages a single `ci-failure` issue.
 
 ## Design Decisions
 
