@@ -19,26 +19,13 @@ RUN apt-get update \
     && NODE_ENV=production yarn --ignore-engines build:app:docker
 
 # ---- Stage 2: hardened, non-root Debian 13 + NGINX static runtime (zero Node.js) ----
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 
 ARG EXCALIDRAW_VERSION
 ARG BUILD_DATE=unknown
 ARG IMAGE_REVISION=""
 ARG IMAGE_SOURCE="https://github.com/dgcosenza/excalidraw-docker"
 ARG DEBIAN_FRONTEND=noninteractive
-
-LABEL org.opencontainers.image.title="Excalidraw (Debian 13)" \
-      org.opencontainers.image.description="Hardened, rootless multi-arch Excalidraw whiteboard image built from official source on Debian 13 (trixie-slim) + NGINX, maintained by Daniel G. Cosenza from FNX Labs." \
-      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/excalidraw" \
-      org.opencontainers.image.source="${IMAGE_SOURCE}" \
-      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
-      org.opencontainers.image.version="${EXCALIDRAW_VERSION}" \
-      org.opencontainers.image.revision="${IMAGE_REVISION}" \
-      org.opencontainers.image.created="${BUILD_DATE}" \
-      org.opencontainers.image.licenses="MIT" \
-      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
-      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
-      io.github.dgcosenza.excalidraw.upstream_version="${EXCALIDRAW_VERSION}"
 
 RUN apt-get update \
     && apt-get -y upgrade \
@@ -61,6 +48,19 @@ COPY --from=builder /opt/excalidraw/excalidraw-app/build /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --chmod=0755 scripts/healthcheck.sh /usr/local/bin/excalidraw-healthcheck
 
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG EXCALIDRAW_VERSION
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/excalidraw-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
 ENV TZ=Etc/UTC
 EXPOSE 80
 
@@ -71,3 +71,16 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
 CMD ["nginx", "-g", "daemon off;"]
+
+LABEL org.opencontainers.image.title="Excalidraw (Debian 13)" \
+      org.opencontainers.image.description="Hardened, rootless multi-arch Excalidraw whiteboard image built from official source on Debian 13 (trixie-slim) + NGINX, maintained by Daniel G. Cosenza from FNX Labs." \
+      org.opencontainers.image.url="https://hub.docker.com/r/dgcosenza/excalidraw" \
+      org.opencontainers.image.source="${IMAGE_SOURCE}" \
+      org.opencontainers.image.documentation="${IMAGE_SOURCE}#readme" \
+      org.opencontainers.image.version="${EXCALIDRAW_VERSION}" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}" \
+      org.opencontainers.image.created="${BUILD_DATE}" \
+      org.opencontainers.image.licenses="MIT" \
+      org.opencontainers.image.vendor="Daniel G. Cosenza from FNX Labs" \
+      org.opencontainers.image.authors="Daniel G. Cosenza from FNX Labs" \
+      io.github.dgcosenza.excalidraw.upstream_version="${EXCALIDRAW_VERSION}"
