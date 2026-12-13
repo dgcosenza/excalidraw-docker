@@ -27,8 +27,8 @@ fi
 
 echo "==> Verifying non-root execution, HTTP 200 index.html, and security headers"
 [ "$(docker exec "$CTR" id -u)" = "1000" ]
-docker exec "$CTR" curl -fsS http://127.0.0.1:80/ | grep -qi "Excalidraw"
-docker exec "$CTR" curl -fsSI http://127.0.0.1:80/ | grep -qi "X-Content-Type-Options: nosniff"
+docker exec "$CTR" curl -fsS http://127.0.0.1:80/ | grep -i "Excalidraw" >/dev/null
+docker exec "$CTR" curl -fsSI http://127.0.0.1:80/ | grep -i "X-Content-Type-Options: nosniff" >/dev/null
 
 echo "==> Negative healthcheck test (stopped nginx)"
 if docker run --rm --entrypoint /usr/local/bin/excalidraw-healthcheck "$IMAGE"; then
