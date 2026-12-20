@@ -51,10 +51,10 @@ A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative w
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 61.3 MB, arm64: 168.2 MB` |
-| Last verified build (UTC) | `2026-12-19` |
-| Published multi-arch digest | `dgcosenza/excalidraw@sha256:5b8ef0a663e4ab6a5048c782eec4754ed6484be031096d2cf5258d473e305eec` |
-| GHCR mirror | `ghcr.io/dgcosenza/excalidraw@sha256:5b8ef0a663e4ab6a5048c782eec4754ed6484be031096d2cf5258d473e305eec` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/excalidraw@sha256:5b8ef0a663e4ab6a5048c782eec4754ed6484be031096d2cf5258d473e305eec` |
+| Last verified build (UTC) | `2026-12-20` |
+| Published multi-arch digest | `dgcosenza/excalidraw@sha256:dc2c03c4661ab5a13f960d941703e6c61212f17754cfea40908a5e38e4caf34d` |
+| GHCR mirror | `ghcr.io/dgcosenza/excalidraw@sha256:dc2c03c4661ab5a13f960d941703e6c61212f17754cfea40908a5e38e4caf34d` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/excalidraw@sha256:dc2c03c4661ab5a13f960d941703e6c61212f17754cfea40908a5e38e4caf34d` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (18 upstream-unfixed) |
 <!-- versions:end -->
