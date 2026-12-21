@@ -12,8 +12,7 @@ Maintainer: **Daniel G. Cosenza from FNX Labs**.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
 - Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (18 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/excalidraw@sha256:250eba355a92de56cc40f5c42266fbcb769cdfdce589cbc1e179b94704b763c0` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/excalidraw@sha256:c69cc5b30b3292e3f97a5f3ec8c73a3bf77791d75ae142db8dda0bcdbd6f61ad` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [0.18.1] — 2026-12-20
