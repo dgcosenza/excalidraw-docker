@@ -1,4 +1,4 @@
-# Excalidraw — Hardened Debian 13 (trixie-slim) Whiteboard
+# Excalidraw - Hardened Debian 13 (trixie-slim) Whiteboard
 
 [![Daily CI](https://github.com/dgcosenza/excalidraw-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/excalidraw-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/excalidraw-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/excalidraw-docker/actions/workflows/scorecard.yml)
@@ -31,7 +31,9 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
-A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative whiteboard image built from official upstream source and served by minimal **NGINX** on **Debian 13 (`trixie-slim`)** (zero Node.js in runtime) — maintained by **Daniel G. Cosenza from FNX Labs**.
+> **What it is for (Cloud, Docs & Files):** Self-hosted collaborative virtual whiteboard for sketching hand-drawn architecture diagrams, wireframes, and flowcharts directly in the browser.
+
+A hardened, rootless, read-only-rootfs-compatible **Excalidraw** collaborative whiteboard image built from official upstream source and served by minimal **NGINX** on **Debian 13 (`trixie-slim`)** (zero Node.js in runtime) - maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/excalidraw`](https://hub.docker.com/r/dgcosenza/excalidraw)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/excalidraw`](https://github.com/dgcosenza/excalidraw-docker/pkgs/container/excalidraw) (identical signed multi-arch digest)
@@ -70,8 +72,7 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 | `<version>-<YYYYMMDD>` | **Immutable** | Date-stamped daily security rebuild. |
 | `sha-<short>` | **Immutable** | Git commit tag from this repository. |
 
-
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 ## Supported Architectures
 
 | Architecture | Status | Verification |
@@ -82,7 +83,6 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 ## Quick Start
 
 > **Volume ownership note:** `docker-compose.example.yml` defaults to a named Docker volume so non-root runtime permissions (`1000:1000`) are initialized automatically; if switching to a host bind mount, pre-create the directory owned by `1000:1000` (`mkdir -p ./data && chown 1000:1000 ./data`) before `docker compose up -d`.
-
 
 ```bash
 docker run -d --name excalidraw --restart unless-stopped \
@@ -160,7 +160,7 @@ docker buildx build --platform linux/amd64 --load -t dgcosenza/excalidraw:local 
 
 ## License
 
-- **Packaging, configs, workflows, and documentation (`packaging: MIT`):** [MIT License](https://github.com/dgcosenza/excalidraw-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
+- **Packaging, configs, workflows, and documentation (`packaging: MIT`):** [MIT License](https://github.com/dgcosenza/excalidraw-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
 - **Upstream `excalidraw/excalidraw` (`upstream: MIT`):** [MIT License](https://github.com/excalidraw/excalidraw/blob/master/LICENSE). See [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/excalidraw-docker/blob/main/THIRD-PARTY-NOTICES.md).
 
 ## Credits
